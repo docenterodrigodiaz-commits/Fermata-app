@@ -296,7 +296,7 @@ input[type=range]{direction:ltr}.cb{white-space:nowrap}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-keyaErXP0oQ2ql9Ju1vdxsEizCuw1E4wvzMEWmrHWuo=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wOryysMitr5zT5HcYe4ABdpW0RNk9FSTHIpZFiNfqPs=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="clay" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04 .055" numOctaves="3" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.25" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="lm"/><feBlend in="SourceGraphic" in2="lm" mode="multiply" result="b"/><feComponentTransfer in="b"><feFuncR type="linear" slope="1.12"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.12"/></feComponentTransfer></filter><filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="1" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -345,7 +345,7 @@ input[type=range]{direction:ltr}.cb{white-space:nowrap}
 <button id="mTrad" class="mode m1" type="button"><span class="mi">🎹</span><b>Modo tradicional</b><span class="md">Las notas caen y la canción suena sola. Tú escuchas y sigues la melodía.</span><span class="mt">No necesita micrófono</span></button>
 <button id="mInter" class="mode m2" type="button"><span class="mi">🎤</span><b>Modo interactivo</b><span class="md">Toca las notas en tu metalófono real: la app te escucha y la canción espera por ti.</span><span class="mt">Pide permiso para usar el micrófono</span></button>
 <button id="mHero" class="mode m3" type="button"><span class="mi">⭐</span><b>Modo Hero</b><span class="md">La canción no espera: toca cada nota a tiempo. Si aciertas varias seguidas, ganas más puntos y hasta 5 estrellas.</span><span class="mt">Micrófono · puntaje y estrellas</span></button>
-<button id="mGhost" class="mode m4" type="button"><span class="mi">👻</span><b>Modo invisible</b><span class="md">El metalófono desaparece: solo queda una mano con la baqueta tocando en el aire, como el truco que se hizo viral en Instagram con la guitarra. Ideal para grabar un video.</span><span class="mt">No necesita micrófono</span></button>
+<button id="mGhost" class="mode m4" type="button"><span class="mi">👻</span><b>Modo invisible</b><span class="md">Una mano con baqueta aparece y toca el metalófono sola, al ritmo de la canción, como el truco que se hizo viral en Instagram con la guitarra. Ideal para grabar un video.</span><span class="mt">No necesita micrófono</span></button>
 <button type="button" class="oh" data-go="opts"><span aria-hidden="true">⚙</span>Opciones</button>
 </div></section>
 <section id="opts" class="pg page"><div class="ph"><button class="back" data-go="modes">← Modos</button><h2>Opciones</h2></div><div class="pb">
@@ -821,8 +821,8 @@ cx.setTransform(dpr,0,0,dpr,0,0);
 const bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1c1526');bg.addColorStop(1,'#120d1a');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
 if(ncxW!==W)updNcx();
 const{keyH,fr,top,slot}=geo(),now=vclock(),step=Math.floor(performance.now()/120)%6;
-if(MODE!=='ghost'){cx.strokeStyle='rgba(255,235,210,.05)';cx.lineWidth=1;cx.beginPath();
-for(let i=1;i<NW;i++){const lx=Math.round(kbImg?GAPS[i]*W/SW:i*slot)+.5;cx.moveTo(lx,0);cx.lineTo(lx,top)}cx.stroke()}
+cx.strokeStyle='rgba(255,235,210,.05)';cx.lineWidth=1;cx.beginPath();
+for(let i=1;i<NW;i++){const lx=Math.round(kbImg?GAPS[i]*W/SW:i*slot)+.5;cx.moveTo(lx,0);cx.lineTo(lx,top)}cx.stroke();
 const act=new Set(),g={},sp={},ghHits=[];
 if(S){const cur=S.paused?S.pvis:now-start,ca=S.paused?-1e9:cur;if(S.pr)prTick(cur);cx.save();cx.beginPath();cx.rect(0,0,W,top);cx.clip();
 const ns=S.notes;let vs=S.vs||0;const lim=S.maxD*spd+.6;while(vs<ns.length&&ns[vs].t*spd+LEAD<cur-lim)vs++;S.vs=vs;
@@ -838,14 +838,12 @@ if(MODE==='ghost'&&ts===ts&&ca>=ts){if(!S.ghostFired)S.ghostFired=new Set();if(!
 if(by<0)break;if(by-h>top)continue;
 let dx=0;{const sk=S.pr&&S.pr.shk[i];if(sk){if(performance.now()-sk>=480)delete S.pr.shk[i]}}
 if(drawn++>=DRAWCAP)continue;
-if(MODE!=='ghost'){
 const w=sn(NWD[o.n]!==undefined?NWD[o.n]:(isB(o.n)?.5:.82)*slot),x=sn((NCX[o.n]!==undefined?NCX[o.n]:pos[o.n]*slot)-w/2),y=by-h,c=col(o.n),rd=Math.min(14,w*.3);
 {const nw=relL(c)>.85;clay(x+dx,y,w,h,rd,rd,nw?tint(c,-.1):tint(c,.08),i*10,0,i,1,0,nw?.55:1)}
 const lb=short(o.n),mw=w*.92;let fs=Math.max(17,Math.min(38,Math.round(h*.62)));
 if(lb.length*.58*fs>mw)fs=Math.max(12,Math.floor(mw/(lb.length*.58)));
 const tx=sn(x+dx+w/2),ty=y+h/2;
 {const sp=labelSprite(lb,fs,c);cx.drawImage(sp.cv,sn(tx-sp.w/2),ty-sp.h/2,sp.w,sp.h)}
-}
 }cx.restore();
 if(!S.paused&&cur>S.end*spd+LEAD+(REP?1:1.5)){if(S.pr)prFinish();if(REP&&!HERO)restartSong();else stopSong()}}
 for(const n in pressT){const v=1-(now-pressT[n])/.3;if(v>0)g[n]=Math.max(g[n]||0,v);else delete pressT[n]}
@@ -857,7 +855,7 @@ cx.restore();
 const kk=[W,H,dpr,keyH,Object.values(colors).join(),fontOk,texImg.complete,imgOk,KBSTYLE].join('|');
 if(kk!==kbKey){if(kk!==pendKk){pendKk=kk;pendT=performance.now()}if(!kbW||performance.now()-pendT>140){buildKb(top,keyH,fr,slot);kbKey=kk}}
 const ky=top-KP,kh=keyH+fr+KP+4,Hk=keyH+fr;
-if(MODE==='ghost'){ghostFrame(ghHits,top,slot)}else if(kbImg){
+if(kbImg){
 if(LITE<2)WH.forEach((n,i)=>{const a=A[n]||0;if(a>0){const k=kbKeys[i];cx.save();cx.shadowColor=hexA(col(n),.55);cx.shadowBlur=9*a;cx.drawImage(k.cv,k.dx,top,k.dw,Hk);cx.restore()}});
 cx.drawImage(kbW,0,ky,W,kh);
 WH.forEach((n,i)=>{const a=A[n]||0;if(a>0){const k=kbKeys[i];cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(1,.2*a);cx.drawImage(k.cv,k.dx,top,k.dw,Hk);cx.restore()}});
@@ -871,6 +869,7 @@ BLACKS.forEach((n,i)=>{const a=A[n]||0;if(a>0){const c=gc(n),bw=slot*.58,bh=keyH
 cx.drawImage(kbB,0,ky,W,kh);
 BLACKS.forEach((n,i)=>{const a=A[n]||0;if(a>0){const c=gc(n),bw=slot*.58,bh=keyH*.56,x=pos[n]*slot-bw/2;cx.save();cx.globalCompositeOperation='lighter';blob(x,top,bw,bh,10,10,i*10+500,.9);cx.fillStyle=hexA(c,.55*a);cx.fill();cx.fillStyle=hexA('#ffffff',.22*a);cx.fill();cx.restore()}});
 }
+if(MODE==='ghost')ghostFrame(ghHits,top,slot);
 if(!REDUCED&&LITE<2){const ks=Object.keys(sp);if(ks.length){cx.save();cx.globalCompositeOperation='lighter';cx.lineCap='round';
 for(const n of ks){const a=sp[n],c=isB(n)?gc(n):col(n),x=VCX[n]!==undefined?VCX[n]:pos[n]*slot,y=top,r=(isB(n)?9:14)+(1-a)*7;
 const R=parseInt(c.substr(1,2),16),G=parseInt(c.substr(3,2),16),Bc=parseInt(c.substr(5,2),16);
