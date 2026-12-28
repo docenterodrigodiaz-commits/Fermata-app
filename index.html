@@ -296,7 +296,7 @@ input[type=range]{direction:ltr}.cb{white-space:nowrap}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wOryysMitr5zT5HcYe4ABdpW0RNk9FSTHIpZFiNfqPs=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xETJKdGvWao+BERKGTQSE1EgKWtfHeIfX8J/m61bQXs=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="clay" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04 .055" numOctaves="3" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.25" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="lm"/><feBlend in="SourceGraphic" in2="lm" mode="multiply" result="b"/><feComponentTransfer in="b"><feFuncR type="linear" slope="1.12"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.12"/></feComponentTransfer></filter><filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="1" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -810,6 +810,35 @@ clay(tipX-21,tipY-16,42,32,16,16,ghColor,42,.12,0,1,10,.9);
 clay(hx-28,hy-30,56,52,20,18,'#e8b08a',11,.22,0,1,10,1);
 cx.restore();
 }
+function ghBandH(top,keyH){return Math.max(150,Math.min(H-top-14,keyH*2.6))}
+function ghNX(x){return Math.max(0,Math.min(W,W/2+(x-W/2)*1.12))}
+function ghostKeyboard3D(top,keyH,fr,slot,A){
+const bandH=ghBandH(top,keyH),bot=top+bandH;
+const bg=cx.createLinearGradient(0,top,0,bot);
+bg.addColorStop(0,'rgba(18,9,36,.35)');bg.addColorStop(.55,'rgba(40,22,18,.65)');bg.addColorStop(1,'rgba(58,32,16,.92)');
+cx.save();cx.beginPath();cx.moveTo(0,top);cx.lineTo(W,top);cx.lineTo(ghNX(W),bot);cx.lineTo(ghNX(0),bot);cx.closePath();cx.fillStyle=bg;cx.fill();cx.restore();
+WH.forEach((n,i)=>{
+const fx0=i*slot+1,fx1=(i+1)*slot-1,nx0=ghNX(fx0)+1,nx1=ghNX(fx1)-1,a=A[n]||0,c=col(n);
+const grad=cx.createLinearGradient(0,top,0,bot);grad.addColorStop(0,tint(c,.14));grad.addColorStop(.55,c);grad.addColorStop(1,tint(c,-.24));
+cx.save();if(a>0){cx.shadowColor=hexA(c,.6);cx.shadowBlur=20*a}
+cx.beginPath();cx.moveTo(fx0,top);cx.lineTo(fx1,top);cx.lineTo(nx1,bot);cx.lineTo(nx0,bot);cx.closePath();cx.fillStyle=grad;cx.fill();cx.restore();
+cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.22+a*.35;
+const w=fx1-fx0,hx0=fx0+w*.14,hx1=fx0+w*.34,nw=nx1-nx0,nhx0=nx0+nw*.14,nhx1=nx0+nw*.34;
+cx.beginPath();cx.moveTo(hx0,top);cx.lineTo(hx1,top);cx.lineTo(nhx1,bot);cx.lineTo(nhx0,bot);cx.closePath();cx.fillStyle='#ffffff';cx.fill();cx.restore();
+cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=2;cx.beginPath();cx.moveTo(fx1,top);cx.lineTo(nx1,bot);cx.stroke();
+if(a>0){const lb=short(n);const sp=labelSprite(lb,Math.max(14,Math.min(22,Math.round(keyH*.34))),'#ffffff');cx.save();cx.globalAlpha=Math.min(1,.5+a*.5);cx.drawImage(sp.cv,sn((nx0+nx1)/2-sp.w/2),bot-sp.h-10,sp.w,sp.h);cx.restore()}
+});
+BLACKS.forEach((n,i)=>{
+const cxF=pos[n]*slot,bw=slot*.56,bh=bandH*.64,fx0=cxF-bw*.42,fx1=cxF+bw*.42;
+const cxN=ghNX(cxF),nbw=bw*1.08,nx0=cxN-nbw/2,nx1=cxN+nbw/2,a=A[n]||0,c=gc(n);
+const grad=cx.createLinearGradient(0,top,0,top+bh);grad.addColorStop(0,tint(c,.16));grad.addColorStop(1,tint(c,-.32));
+cx.save();if(a>0){cx.shadowColor=hexA(c,.7);cx.shadowBlur=18*a}
+cx.beginPath();cx.moveTo(fx0,top);cx.lineTo(fx1,top);cx.lineTo(nx1,top+bh);cx.lineTo(nx0,top+bh);cx.closePath();cx.fillStyle=grad;cx.fill();cx.restore();
+cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.3+a*.3;
+cx.beginPath();cx.moveTo(fx0+(fx1-fx0)*.2,top);cx.lineTo(fx0+(fx1-fx0)*.4,top);cx.lineTo(nx0+(nx1-nx0)*.4,top+bh);cx.lineTo(nx0+(nx1-nx0)*.2,top+bh);cx.closePath();cx.fillStyle='#ffffff';cx.fill();cx.restore();
+});
+return bot;
+}
 function frame(){
 perfWatch(performance.now());
 if(PRAC&&performance.now()-mic.hudT>120){mic.hudT=performance.now();updHud()}
@@ -834,7 +863,7 @@ const by=top-(nt-cur)*SPEED;
 const ts=S.pr?S.pr.sat[i]:nt;if(ts===ts&&ca>=ts&&ca<ts+dur)act.add(o.n);
 if(ts===ts&&ca>=ts&&ca-ts<.2)sp[o.n]=Math.max(sp[o.n]||0,1-(ca-ts)/.2);
 if(ts===ts&&ca>=ts&&ca-ts<.3)g[o.n]=Math.max(g[o.n]||0,1-(ca-ts)/.3);
-if(MODE==='ghost'&&ts===ts&&ca>=ts){if(!S.ghostFired)S.ghostFired=new Set();if(!S.ghostFired.has(i)){S.ghostFired.add(i);ghHits.push({x:(NCX[o.n]!==undefined?NCX[o.n]:pos[o.n]*slot),c:(isB(o.n)?gc(o.n):col(o.n)),t:ca})}}
+if(MODE==='ghost'&&ts===ts&&ca>=ts){if(!S.ghostFired)S.ghostFired=new Set();if(!S.ghostFired.has(i)){S.ghostFired.add(i);ghHits.push({x:ghNX(NCX[o.n]!==undefined?NCX[o.n]:pos[o.n]*slot),c:(isB(o.n)?gc(o.n):col(o.n)),t:ca})}}
 if(by<0)break;if(by-h>top)continue;
 let dx=0;{const sk=S.pr&&S.pr.shk[i];if(sk){if(performance.now()-sk>=480)delete S.pr.shk[i]}}
 if(drawn++>=DRAWCAP)continue;
@@ -855,7 +884,7 @@ cx.restore();
 const kk=[W,H,dpr,keyH,Object.values(colors).join(),fontOk,texImg.complete,imgOk,KBSTYLE].join('|');
 if(kk!==kbKey){if(kk!==pendKk){pendKk=kk;pendT=performance.now()}if(!kbW||performance.now()-pendT>140){buildKb(top,keyH,fr,slot);kbKey=kk}}
 const ky=top-KP,kh=keyH+fr+KP+4,Hk=keyH+fr;
-if(kbImg){
+if(MODE==='ghost'){}else if(kbImg){
 if(LITE<2)WH.forEach((n,i)=>{const a=A[n]||0;if(a>0){const k=kbKeys[i];cx.save();cx.shadowColor=hexA(col(n),.55);cx.shadowBlur=9*a;cx.drawImage(k.cv,k.dx,top,k.dw,Hk);cx.restore()}});
 cx.drawImage(kbW,0,ky,W,kh);
 WH.forEach((n,i)=>{const a=A[n]||0;if(a>0){const k=kbKeys[i];cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(1,.2*a);cx.drawImage(k.cv,k.dx,top,k.dw,Hk);cx.restore()}});
@@ -869,7 +898,7 @@ BLACKS.forEach((n,i)=>{const a=A[n]||0;if(a>0){const c=gc(n),bw=slot*.58,bh=keyH
 cx.drawImage(kbB,0,ky,W,kh);
 BLACKS.forEach((n,i)=>{const a=A[n]||0;if(a>0){const c=gc(n),bw=slot*.58,bh=keyH*.56,x=pos[n]*slot-bw/2;cx.save();cx.globalCompositeOperation='lighter';blob(x,top,bw,bh,10,10,i*10+500,.9);cx.fillStyle=hexA(c,.55*a);cx.fill();cx.fillStyle=hexA('#ffffff',.22*a);cx.fill();cx.restore()}});
 }
-if(MODE==='ghost')ghostFrame(ghHits,top,slot);
+if(MODE==='ghost'){const ghBot=ghostKeyboard3D(top,keyH,fr,slot,A);ghostFrame(ghHits,ghBot,slot)}
 if(!REDUCED&&LITE<2){const ks=Object.keys(sp);if(ks.length){cx.save();cx.globalCompositeOperation='lighter';cx.lineCap='round';
 for(const n of ks){const a=sp[n],c=isB(n)?gc(n):col(n),x=VCX[n]!==undefined?VCX[n]:pos[n]*slot,y=top,r=(isB(n)?9:14)+(1-a)*7;
 const R=parseInt(c.substr(1,2),16),G=parseInt(c.substr(3,2),16),Bc=parseInt(c.substr(5,2),16);
