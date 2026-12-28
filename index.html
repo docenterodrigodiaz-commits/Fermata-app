@@ -296,7 +296,7 @@ input[type=range]{direction:ltr}.cb{white-space:nowrap}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pOlX1ZUXPahxaWUNmInSkO+szk3e5J1MoPXBCckvE9k=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FpPo3srHV1kBOabSmmT1S/FKtMGP4wOw/i8OIqTmbQY=' 'sha256-HzExUbnTZNt8AOXLdXRl5ciRwIkkuWnvnxi3KGqYuEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="clay" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04 .055" numOctaves="3" seed="5" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.25" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="lm"/><feBlend in="SourceGraphic" in2="lm" mode="multiply" result="b"/><feComponentTransfer in="b"><feFuncR type="linear" slope="1.12"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.12"/></feComponentTransfer></filter><filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="1" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -841,11 +841,13 @@ if(a>0){const lb=short(n);const sp=labelSprite(lb,Math.max(14,Math.min(22,Math.r
 BLACKS.forEach((n,i)=>{
 const cxF=pos[n]*slot,bw=slot*.56,bh=bandH*.64,fx0=cxF-bw*.42,fx1=cxF+bw*.42;
 const cxN=ghNX(cxF),nbw=bw*1.08,nx0=cxN-nbw/2,nx1=cxN+nbw/2,a=A[n]||0,c=gc(n);
-const grad=cx.createLinearGradient(0,top,0,top+bh);grad.addColorStop(0,tint(c,.16));grad.addColorStop(1,tint(c,-.32));
-cx.save();if(a>0){cx.shadowColor=hexA(c,.7);cx.shadowBlur=18*a}
-cx.beginPath();cx.moveTo(fx0,top);cx.lineTo(fx1,top);cx.lineTo(nx1,top+bh);cx.lineTo(nx0,top+bh);cx.closePath();cx.fillStyle=grad;cx.fill();cx.restore();
-cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.3+a*.3;
+const grad=cx.createLinearGradient(0,top,0,top+bh);grad.addColorStop(0,a>0?tint(c,-.1):'#2b2630');grad.addColorStop(1,a>0?tint(c,-.6):'#0c0a10');
+cx.save();if(a>0){cx.shadowColor=hexA(c,.8);cx.shadowBlur=22*a}
+cx.beginPath();cx.moveTo(fx0,top);cx.lineTo(fx1,top);cx.lineTo(nx1,top+bh);cx.lineTo(nx0,top+bh);cx.closePath();cx.fillStyle=grad;cx.fill();
+cx.lineWidth=2;cx.strokeStyle='rgba(0,0,0,.7)';cx.stroke();cx.restore();
+cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=a>0?.35+a*.4:.12;
 cx.beginPath();cx.moveTo(fx0+(fx1-fx0)*.2,top);cx.lineTo(fx0+(fx1-fx0)*.4,top);cx.lineTo(nx0+(nx1-nx0)*.4,top+bh);cx.lineTo(nx0+(nx1-nx0)*.2,top+bh);cx.closePath();cx.fillStyle='#ffffff';cx.fill();cx.restore();
+if(a>0){const lb=short(n);const sp=labelSprite(lb,Math.max(11,Math.min(17,Math.round(keyH*.26))),'#ffffff');cx.save();cx.globalAlpha=Math.min(1,.5+a*.5);cx.drawImage(sp.cv,sn((nx0+nx1)/2-sp.w/2),top+bh-sp.h-6,sp.w,sp.h);cx.restore()}
 });
 return bot;
 }
